@@ -8,29 +8,30 @@ export default function Dialog({ title, onClose, children, footer }) {
     previousFocusRef.current = document.activeElement;
 
     const first = panelRef.current?.querySelector("input, select, button");
-    if (first) first.focus();
+    first?.focus();
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    function onKey(event) {
-      if (event.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = previousOverflow;
       previousFocusRef.current?.focus();
     };
-  }, [onClose]);
-
-  useEffect(() => {
-    const first =
-      panelRef.current &&
-      panelRef.current.querySelector("input, select, button");
-    if (first) first.focus();
   }, []);
+
+ useEffect(() => {
+  const previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+
+  function onKey(event) {
+    if (event.key === "Escape") onClose();
+  }
+
+  document.addEventListener("keydown", onKey);
+
+  return () => {
+    document.removeEventListener("keydown", onKey);
+    document.body.style.overflow = previousOverflow;
+    console.log(previousFocusRef.current)
+  };
+}, [onClose]);
+
 
   return (
     <div
