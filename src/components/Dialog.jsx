@@ -28,7 +28,6 @@ export default function Dialog({ title, onClose, children, footer }) {
   return () => {
     document.removeEventListener("keydown", onKey);
     document.body.style.overflow = previousOverflow;
-    console.log(previousFocusRef.current)
   };
 }, [onClose]);
 
@@ -36,7 +35,12 @@ export default function Dialog({ title, onClose, children, footer }) {
   return (
     <div
       className='dialog-backdrop'
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          e.preventDefault();
+          onClose();
+        }
+      }}
     >
       <div
         className='dialog'
