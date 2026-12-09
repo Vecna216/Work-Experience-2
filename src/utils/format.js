@@ -1,5 +1,3 @@
-
-
 const LOCALE = 'en-GB'
 
 export function formatMoney(amount, currency = 'USD') {
